@@ -1,0 +1,13 @@
+services:
+  s3-browser:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - config:/config
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  config:

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+  <title>S3 browser</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <nav id="buckets" aria-label="Connections and buckets">
+    <label for="connection">Connection</label>
+    <select id="connection"></select>
+    <p class="actions">
+      <button id="add-connection" type="button">Add</button>
+      <button id="edit-connection" type="button">Edit</button>
+    </p>
+    <p id="connection-error" class="error" role="alert" hidden></p>
+    <h2>Buckets</h2>
+    <ul id="bucket-list"></ul>
+    <p id="bucket-status" role="status"></p>
+  </nav>
+
+  <main>
+    <header>
+      <h1 id="breadcrumbs">s3://</h1>
+      <input id="filter" type="search" placeholder="Filter by prefix" aria-label="Filter this folder by prefix" autocomplete="off" spellcheck="false" hidden>
+    </header>
+    <p id="listing-error" class="error" role="alert" hidden></p>
+    <table id="listing" hidden>
+      <thead>
+        <tr><th>Name</th><th class="number">Size</th><th>Last modified</th><th>ETag</th></tr>
+      </thead>
+      <tbody id="folder-rows"></tbody>
+      <tbody id="object-rows"></tbody>
+    </table>
+    <p id="listing-status" role="status"></p>
+    <button id="load-more" type="button" hidden>Load more</button>
+  </main>
+
+  <aside id="details" aria-label="Object details" hidden>
+    <header>
+      <h2 id="details-name"></h2>
+      <button id="close-details" type="button">Close</button>
+    </header>
+    <p class="actions">
+      <a id="download" class="button">Download</a>
+      <button id="copy-path" type="button">Copy S3 path</button>
+      <span id="copy-status" role="status"></span>
+    </p>
+    <p id="details-error" class="error" role="alert" hidden></p>
+    <dl id="metadata"></dl>
+    <h3>Preview</h3>
+    <p id="preview-note" role="status"></p>
+    <div id="preview"></div>
+  </aside>
+
+  <dialog id="connection-dialog" aria-labelledby="connection-title">
+    <form id="connection-form">
+      <h2 id="connection-title"></h2>
+      <label>Name <input name="name" required maxlength="100" placeholder="Local SeaweedFS"></label>
+      <label>Endpoint URL <input name="endpoint_url" type="url" placeholder="Leave empty for AWS S3"></label>
+      <label>Region <input name="region" required></label>
+      <label>Access key ID <input name="access_key_id" required autocomplete="off" spellcheck="false"></label>
+      <label>Secret access key <input name="secret_access_key" type="password" autocomplete="new-password"></label>
+      <label class="checkbox"><input name="force_path_style" type="checkbox"> Path-style URLs (needed for SeaweedFS and MinIO)</label>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <p class="actions">
+        <button id="save-connection" type="submit">Save connection</button>
+        <button id="cancel-connection" type="button">Cancel</button>
+        <button id="delete-connection" type="button">Delete connection</button>
+      </p>
+    </form>
+  </dialog>
+</body>
+</html>
